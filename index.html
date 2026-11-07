@@ -798,6 +798,12 @@ document.addEventListener('DOMContentLoaded', function() {
       right: 'next'
     },
     events: lessonEvents,
+    eventDataTransform: function(ev) {
+      const m = ev.title.match(/(\d{1,2}):(\d{2})/);
+      ev.sortTime = m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 9999;
+      return ev;
+    },
+    eventOrder: 'sortTime,title',
     eventClick: function() {},
     eventContent: function(arg) {
       const name = arg.event.title.split(' ')[0];

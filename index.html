@@ -446,13 +446,17 @@
         <div class="calendar-legend-dot" style="background: #8a6a8a;"></div>
         オンラインレッスン
       </div>
+      <div class="calendar-legend-item">
+        <div class="calendar-legend-dot" style="background: #a09060;"></div>
+        個人セッション
+      </div>
     </div>
   </div>
 
   <div class="reveal" style="margin-top: 8px;">
     <p style="font-size:0.78rem; color:var(--text-sub); line-height:2.2; opacity:0.8;">※ 日程は変更になる場合があります<br>詳細・お申し込みはフォームよりお問い合わせください</p>
     <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 開催場所はお申し込みされた方に個別にお知らせします</p>
-    <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 11月6日・7日・20日・21日のグループレッスンの会場は札幌市営地下鉄 円山公園駅近くです<br>※ 11月10日・24日のグループレッスンの会場は札幌市営地下鉄 大通駅近くです</p>
+    <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 11月6日・7日・20日・21日の会場は円山公園駅近くです<br>※ 11月10日・24日の会場は大通駅近くです<br>※ 12月11日・12日・14日・18日・25日・26日の会場は円山公園駅近くです<br>※ 12月8日・22日の会場は大通駅近くです<br>※ 12月11日（金）20:00〜21:00のオンラインレッスンは、12月4日（金）の振り替えです<br>※ カレンダーに載せている個人セッションは、円山公園駅近くの会場で承ります（15:15〜・要予約）。グループレッスンに参加されなくても、個人セッションのみでお申し込みいただけます<br>※ 個人セッションは、ほかの日時・会場でも承ります。お気軽にお問い合わせください</p>
   </div>
 </section>
 
@@ -477,7 +481,7 @@
         <h3 class="serif" style="font-size:1rem; color:var(--green-deep); font-weight:400;">グループレッスン</h3>
         <span class="playfair" style="font-size:1.4rem; color:var(--green-deep);">¥2,500</span>
       </div>
-      <p style="font-size:0.95rem; color:var(--text-sub); line-height:2.2;">約90分<br>11月会場：札幌市営地下鉄 円山公園駅近く、および大通駅近くの2か所<br>※詳細はお申し込み後にお知らせします<br>日程につきましては、カレンダーでご確認ください</p>
+      <p style="font-size:0.95rem; color:var(--text-sub); line-height:2.2;">約90分<br>11月・12月会場：札幌市営地下鉄 円山公園駅近く、および大通駅近くの2か所<br>※詳細はお申し込み後にお知らせします<br>日程につきましては、カレンダーでご確認ください</p>
     </div>
 
     <div class="reveal" style="border-top:1px solid #d8e4d8; padding: 32px 0; transition-delay:0.15s;">
@@ -493,7 +497,7 @@
         <h3 class="serif" style="font-size:1rem; color:var(--green-deep); font-weight:400;">個人セッション</h3>
         <span class="playfair" style="font-size:1.4rem; color:var(--green-deep);">¥7,000</span>
       </div>
-      <p style="font-size:0.95rem; color:var(--text-sub); line-height:2.2;">約60分<br>札幌市中央区<br>お申し込み時に詳しい場所をお知らせします<br>出張も可能です（別途交通費をいただきます）</p>
+      <p style="font-size:0.95rem; color:var(--text-sub); line-height:2.2;">約60分<br>札幌市中央区<br>お申し込み時に詳しい場所をお知らせします<br>出張も可能です（出張の場合は¥10,000＋交通費）</p>
     </div>
   </div>
 
@@ -760,6 +764,25 @@ const lessonEvents = [
   { title: 'グループレッスン 13:30〜15:00', date: '2026-11-21' },
   { title: 'グループレッスン 14:30〜16:00', date: '2026-11-10' },
   { title: 'グループレッスン 14:30〜16:00', date: '2026-11-24' },
+  { title: 'グループレッスン 14:30〜16:00', date: '2026-12-08' },
+  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-11' },
+  { title: 'グループレッスン 10:00〜11:30', date: '2026-12-12' },
+  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-14' },
+  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-18' },
+  { title: 'グループレッスン 14:30〜16:00', date: '2026-12-22' },
+  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-25' },
+  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-26' },
+  { title: 'オンライン 10:00〜11:00', date: '2026-12-02', className: 'fc-event-online' },
+  { title: 'オンライン 20:00〜21:00', date: '2026-12-11', className: 'fc-event-online' },
+  { title: 'オンライン 10:00〜11:00', date: '2026-12-16', className: 'fc-event-online' },
+  { title: 'オンライン 20:00〜21:00', date: '2026-12-18', className: 'fc-event-online' },
+  { title: '個人セッション 15:15〜', date: '2026-11-20', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜', date: '2026-11-21', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜', date: '2026-12-11', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜', date: '2026-12-14', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜', date: '2026-12-18', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜', date: '2026-12-25', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜', date: '2026-12-26', className: 'fc-event-private' },
 ];
 /* ===================================================*/
 

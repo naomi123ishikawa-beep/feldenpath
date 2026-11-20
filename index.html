@@ -456,7 +456,7 @@
   <div class="reveal" style="margin-top: 8px;">
     <p style="font-size:0.78rem; color:var(--text-sub); line-height:2.2; opacity:0.8;">※ 日程は変更になる場合があります<br>詳細・お申し込みはフォームよりお問い合わせください</p>
     <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 開催場所はお申し込みされた方に個別にお知らせします</p>
-    <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 11月6日・7日・20日・21日の会場は円山公園駅近くです<br>※ 11月10日・24日の会場は大通駅近くです<br>※ 12月11日・12日・14日・18日・25日・26日の会場は円山公園駅近くです<br>※ 12月8日・22日の会場は大通駅近くです<br>※ 12月11日（金）20:00〜21:00のオンラインレッスンは、12月4日（金）の振り替えです<br>※ カレンダーに載せている個人セッションは、円山公園駅近くの会場で承ります（15:15〜・要予約）。グループレッスンに参加されなくても、個人セッションのみでお申し込みいただけます<br>※ 個人セッションは、ほかの日時・会場でも承ります。お気軽にお問い合わせください</p>
+    <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 11月10日・24日の会場は大通駅近くです<br>※ 12月11日・12日・14日・18日・25日・26日の会場は円山公園駅近くです<br>※ 12月8日・22日の会場は大通駅近くです<br>※ 12月11日（金）20:00〜21:00のオンラインレッスンは、12月4日（金）の振り替えです<br>※ カレンダーに載せている個人セッションは、円山公園駅近くの会場で承ります（15:15〜・要予約）。グループレッスンに参加されなくても、個人セッションのみでお申し込みいただけます<br>※ 個人セッションは、ほかの日時・会場でも承ります。お気軽にお問い合わせください</p>
   </div>
 </section>
 
@@ -777,7 +777,7 @@ const lessonEvents = [
   { title: 'オンライン 10:00〜11:00', date: '2026-12-16', className: 'fc-event-online' },
   { title: 'オンライン 20:00〜21:00', date: '2026-12-18', className: 'fc-event-online' },
   { title: '個人セッション 15:15〜', date: '2026-11-20', className: 'fc-event-private' },
-  { title: '個人セッション 15:15〜', date: '2026-11-21', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜 ご予約済み', date: '2026-11-21', className: 'fc-event-private fc-event-full' },
   { title: '個人セッション 15:15〜', date: '2026-12-11', className: 'fc-event-private' },
   { title: '個人セッション 15:15〜', date: '2026-12-14', className: 'fc-event-private' },
   { title: '個人セッション 15:15〜', date: '2026-12-18', className: 'fc-event-private' },
@@ -820,6 +820,9 @@ document.addEventListener('DOMContentLoaded', function() {
         timeEl.style.cssText = 'font-size:0.48rem; color:#3a4a3a; letter-spacing:0.05em; text-align:center; padding:2px 0 3px; line-height:1;';
         if (time.includes('満席')) {
           timeEl.innerHTML = time.replace('満席', '<span style="color:#8b0000;">満席</span>');
+        } else if (time.includes('ご予約済み')) {
+          timeEl.style.lineHeight = '1.5';
+          timeEl.innerHTML = time.replace(' ご予約済み', '').replace('ご予約済み', '') + '<br><span style="color:#8b0000;">ご予約済み</span>';
         } else {
           timeEl.textContent = time;
         }

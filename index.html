@@ -274,6 +274,60 @@
     backdrop-filter: blur(8px);
     border-top: 1px solid #e0eae0;
   }
+
+  /* お知らせ枠：1枚の羽がゆっくり舞い降り 中央から空間が広がる */
+  .notice-wrap { position: relative; }
+  .notice-feather {
+    position: absolute; left: 50%; top: 50%;
+    width: 84px; height: 40px; margin: -20px 0 0 -42px; filter: drop-shadow(0 3px 4px rgba(60, 80, 60, 0.14));
+    opacity: 0; pointer-events: none; z-index: 2;
+  }
+  .notice-wrap.lifted .notice-feather {
+    animation: feather-fall 4.5s ease-in-out forwards, feather-melt 1.8s ease-out 4.3s forwards;
+  }
+  @keyframes feather-fall {
+    0%   { opacity: 0; transform: translate(-40px, -230px) rotate(-16deg); }
+    8%   { opacity: 1; }
+    22%  { transform: translate(44px, -180px) rotate(14deg); }
+    40%  { transform: translate(-36px, -122px) rotate(-12deg); }
+    58%  { transform: translate(26px, -70px) rotate(9deg); }
+    76%  { transform: translate(-13px, -28px) rotate(-5deg); }
+    90%  { transform: translate(4px, -7px) rotate(2deg); }
+    100% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  }
+  @keyframes feather-melt {
+    from { opacity: 1; transform: translate(0, 0) scale(1); filter: blur(0); }
+    to   { opacity: 0; transform: translate(0, 0) scale(1.5); filter: blur(3px); }
+  }
+  .notice-lift {
+    position: relative;
+    border-radius: 22px !important;
+    border: 1px solid rgba(90, 130, 90, 0.14);
+    clip-path: circle(0 at 50% 50%);
+  }
+  .notice-wrap.lifted .notice-lift {
+    animation: space-open 2.8s cubic-bezier(.4, 0, .2, 1) 4.4s forwards;
+  }
+  .notice-wrap.settled .notice-lift {
+    animation: none; clip-path: none;
+    box-shadow: 0 18px 40px -22px rgba(40, 70, 40, 0.20);
+    transition: box-shadow 2s ease;
+  }
+  @keyframes space-open {
+    from { clip-path: circle(0 at 50% 50%); }
+    to   { clip-path: circle(80% at 50% 50%); }
+  }
+  .notice-lift > * { opacity: 0; filter: blur(2px); transition: opacity 2s ease, filter 2s ease; }
+  .notice-wrap.lifted .notice-lift > * { opacity: 1; filter: blur(0); }
+  .notice-wrap.lifted .notice-lift > *:nth-child(1) { transition-delay: 5.9s; }
+  .notice-wrap.lifted .notice-lift > *:nth-child(2) { transition-delay: 6.5s; }
+  .notice-wrap.lifted .notice-lift > *:nth-child(3) { transition-delay: 7.2s; }
+  @media (prefers-reduced-motion: reduce) {
+    .notice-feather { display: none; }
+    .notice-lift { clip-path: none; }
+    .notice-wrap.lifted .notice-lift { animation: none; }
+    .notice-lift > * { opacity: 1; filter: none; transition: none; }
+  }
 </style>
 </head>
 <body style="padding-bottom: 90px;">
@@ -416,6 +470,31 @@
         <h3 class="serif" style="font-size:1rem; color:var(--green-deep); font-weight:400;">グループレッスン</h3>
       </div>
       <p style="font-size:0.95rem; color:var(--text-sub); line-height:2.2;">スケジュールはカレンダーでご確認ください</p>
+      <div class="notice-wrap" style="margin-top:20px;">
+        <svg class="notice-feather" viewBox="0 0 170 80" aria-hidden="true">
+          <defs>
+            <clipPath id="featherVane"><path d="M40 38 C46 30 60 22 80 16 C96 12 104 10 108 9 L100 24 C112 12 128 6 142 8 C154 10 160 18 156 28 C150 38 132 46 110 52 C88 58 64 60 50 54 C44 51 40 46 40 38 Z"/></clipPath>
+            <linearGradient id="featherShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#f3f5f1"/><stop offset="1" stop-color="#e4e9e1"/>
+            </linearGradient>
+          </defs>
+          <path d="M40 38 C46 30 60 22 80 16 C96 12 104 10 108 9 L100 24 C112 12 128 6 142 8 C154 10 160 18 156 28 C150 38 132 46 110 52 C88 58 64 60 50 54 C44 51 40 46 40 38 Z" fill="url(#featherShade)"/>
+          <g clip-path="url(#featherVane)" fill="none" stroke="#cfd7cb" stroke-width="0.3" opacity="0.7">
+            <path d="M46.7 40.0 Q64.7 30.0 70.2 7.6 M46.7 40.0 Q64.7 50.0 76.5 66.7 M48.2 39.9 Q66.2 29.9 71.7 7.5 M48.2 39.9 Q66.2 49.9 77.9 66.6 M49.6 39.7 Q67.6 29.7 73.1 7.4 M49.6 39.7 Q67.6 49.7 79.4 66.5 M51.1 39.6 Q69.1 29.6 74.6 7.3 M51.1 39.6 Q69.1 49.6 80.8 66.4 M52.5 39.5 Q70.5 29.5 76.0 7.1 M52.5 39.5 Q70.5 49.5 82.3 66.3 M54.0 39.4 Q72.0 29.4 77.5 7.0 M54.0 39.4 Q72.0 49.4 83.7 66.1 M55.4 39.3 Q73.4 29.3 78.9 6.9 M55.4 39.3 Q73.4 49.3 85.2 66.0 M56.9 39.1 Q74.9 29.1 80.4 6.8 M56.9 39.1 Q74.9 49.1 86.6 65.9 M58.3 39.0 Q76.3 29.0 81.8 6.6 M58.3 39.0 Q76.3 49.0 88.0 65.8 M59.8 38.9 Q77.8 28.9 83.3 6.5 M59.8 38.9 Q77.8 48.9 89.5 65.6 M61.2 38.7 Q79.2 28.7 84.7 6.4 M61.2 38.7 Q79.2 48.7 90.9 65.5 M62.7 38.6 Q80.7 28.6 86.2 6.2 M62.7 38.6 Q80.7 48.6 92.4 65.3 M64.1 38.4 Q82.1 28.4 87.6 6.1 M64.1 38.4 Q82.1 48.4 93.8 65.2 M65.5 38.3 Q83.5 28.3 89.1 5.9 M65.5 38.3 Q83.5 48.3 95.3 65.1 M67.0 38.1 Q85.0 28.1 90.5 5.8 M67.0 38.1 Q85.0 48.1 96.7 64.9 M68.4 38.0 Q86.4 28.0 91.9 5.6 M68.4 38.0 Q86.4 48.0 98.2 64.8 M69.9 37.8 Q87.9 27.8 93.4 5.5 M69.9 37.8 Q87.9 47.8 99.6 64.6 M71.3 37.7 Q89.3 27.7 94.8 5.3 M71.3 37.7 Q89.3 47.7 101.0 64.5 M72.8 37.5 Q90.8 27.5 96.3 5.2 M72.8 37.5 Q90.8 47.5 102.5 64.3 M74.2 37.4 Q92.2 27.4 97.7 5.0 M74.2 37.4 Q92.2 47.4 103.9 64.1 M75.6 37.2 Q93.6 27.2 99.2 4.8 M75.6 37.2 Q93.6 47.2 105.4 64.0 M77.1 37.0 Q95.1 27.0 100.6 4.7 M77.1 37.0 Q95.1 47.0 106.8 63.8 M78.5 36.9 Q96.5 26.9 102.0 4.5 M78.5 36.9 Q96.5 46.9 108.3 63.6 M80.0 36.7 Q98.0 26.7 103.5 4.3 M80.0 36.7 Q98.0 46.7 109.7 63.5 M81.4 36.5 Q99.4 26.5 104.9 4.2 M81.4 36.5 Q99.4 46.5 111.1 63.3 M82.8 36.3 Q100.8 26.3 106.4 4.0 M82.8 36.3 Q100.8 46.3 112.6 63.1 M84.3 36.2 Q102.3 26.2 107.8 3.8 M84.3 36.2 Q102.3 46.2 114.0 62.9 M85.7 36.0 Q103.7 26.0 109.2 3.6 M85.7 36.0 Q103.7 46.0 115.4 62.7 M87.2 35.8 Q105.2 25.8 110.7 3.4 M87.2 35.8 Q105.2 45.8 116.9 62.6 M88.6 35.6 Q106.6 25.6 112.1 3.2 M88.6 35.6 Q106.6 45.6 118.3 62.4 M90.0 35.4 Q108.0 25.4 113.5 3.1 M90.0 35.4 Q108.0 45.4 119.8 62.2 M91.5 35.2 Q109.5 25.2 115.0 2.9 M91.5 35.2 Q109.5 45.2 121.2 62.0 M92.9 35.0 Q110.9 25.0 116.4 2.7 M92.9 35.0 Q110.9 45.0 122.6 61.8 M94.3 34.8 Q112.3 24.8 117.9 2.5 M94.3 34.8 Q112.3 44.8 124.1 61.6 M95.8 34.6 Q113.8 24.6 119.3 2.3 M95.8 34.6 Q113.8 44.6 125.5 61.4 M97.2 34.4 Q115.2 24.4 120.7 2.1 M97.2 34.4 Q115.2 44.4 126.9 61.2 M98.7 34.2 Q116.7 24.2 122.2 1.9 M98.7 34.2 Q116.7 44.2 128.4 61.0 M100.1 34.0 Q118.1 24.0 123.6 1.6 M100.1 34.0 Q118.1 44.0 129.8 60.8 M101.5 33.8 Q119.5 23.8 125.0 1.4 M101.5 33.8 Q119.5 43.8 131.2 60.6 M103.0 33.6 Q121.0 23.6 126.5 1.2 M103.0 33.6 Q121.0 43.6 132.7 60.3 M104.4 33.4 Q122.4 23.4 127.9 1.0 M104.4 33.4 Q122.4 43.4 134.1 60.1 M105.8 33.1 Q123.8 23.1 129.3 0.8 M105.8 33.1 Q123.8 43.1 135.5 59.9 M107.3 32.9 Q125.3 22.9 130.8 0.6 M107.3 32.9 Q125.3 42.9 137.0 59.7 M108.7 32.7 Q126.7 22.7 132.2 0.3 M108.7 32.7 Q126.7 42.7 138.4 59.5 M110.1 32.5 Q128.1 22.5 133.6 0.1 M110.1 32.5 Q128.1 42.5 139.8 59.2 M111.6 32.2 Q129.6 22.2 135.1 -0.1 M111.6 32.2 Q129.6 42.2 141.3 59.0 M113.0 32.0 Q131.0 22.0 136.5 -0.4 M113.0 32.0 Q131.0 42.0 142.7 58.8 M114.4 31.8 Q132.4 21.8 137.9 -0.6 M114.4 31.8 Q132.4 41.8 144.1 58.5 M115.8 31.5 Q133.8 21.5 139.4 -0.8 M115.8 31.5 Q133.8 41.5 145.6 58.3 M117.3 31.3 Q135.3 21.3 140.8 -1.1 M117.3 31.3 Q135.3 41.3 147.0 58.0 M118.7 31.0 Q136.7 21.0 142.2 -1.3 M118.7 31.0 Q136.7 41.0 148.4 57.8 M120.1 30.8 Q138.1 20.8 143.6 -1.6 M120.1 30.8 Q138.1 40.8 149.9 57.6 M121.6 30.5 Q139.6 20.5 145.1 -1.8 M121.6 30.5 Q139.6 40.5 151.3 57.3 M123.0 30.3 Q141.0 20.3 146.5 -2.1 M123.0 30.3 Q141.0 40.3 152.7 57.1 M124.4 30.0 Q142.4 20.0 147.9 -2.3 M124.4 30.0 Q142.4 40.0 154.1 56.8 M125.8 29.8 Q143.8 19.8 149.4 -2.6 M125.8 29.8 Q143.8 39.8 155.6 56.5 M127.3 29.5 Q145.3 19.5 150.8 -2.8 M127.3 29.5 Q145.3 39.5 157.0 56.3 M128.7 29.3 Q146.7 19.3 152.2 -3.1 M128.7 29.3 Q146.7 39.3 158.4 56.0 M130.1 29.0 Q148.1 19.0 153.6 -3.4 M130.1 29.0 Q148.1 39.0 159.8 55.8 M131.5 28.7 Q149.5 18.7 155.1 -3.6 M131.5 28.7 Q149.5 38.7 161.3 55.5 M133.0 28.5 Q151.0 18.5 156.5 -3.9 M133.0 28.5 Q151.0 38.5 162.7 55.2 M134.4 28.2 Q152.4 18.2 157.9 -4.2 M134.4 28.2 Q152.4 38.2 164.1 54.9 M135.8 27.9 Q153.8 17.9 159.3 -4.5 M135.8 27.9 Q153.8 37.9 165.5 54.7 M137.2 27.6 Q155.2 17.6 160.8 -4.7 M137.2 27.6 Q155.2 37.6 167.0 54.4 M138.7 27.3 Q156.7 17.3 162.2 -5.0 M138.7 27.3 Q156.7 37.3 168.4 54.1 M140.1 27.1 Q158.1 17.1 163.6 -5.3 M140.1 27.1 Q158.1 37.1 169.8 53.8 M141.5 26.8 Q159.5 16.8 165.0 -5.6 M141.5 26.8 Q159.5 36.8 171.2 53.5 M142.9 26.5 Q160.9 16.5 166.4 -5.9 M142.9 26.5 Q160.9 36.5 172.7 53.2 M144.4 26.2 Q162.4 16.2 167.9 -6.2 M144.4 26.2 Q162.4 36.2 174.1 53.0 M145.8 25.9 Q163.8 15.9 169.3 -6.5 M145.8 25.9 Q163.8 35.9 175.5 52.7"/>
+          </g>
+          <path d="M40 38 C46 30 60 22 80 16 C96 12 104 10 108 9 L100 24 C112 12 128 6 142 8 C154 10 160 18 156 28 C150 38 132 46 110 52 C88 58 64 60 50 54 C44 51 40 46 40 38 Z" fill="none" stroke="#d3dbd0" stroke-width="0.35" stroke-linejoin="round"/>
+          <g fill="none" stroke="#d6ded3" stroke-width="0.4" stroke-linecap="round" opacity="0.85">
+            <path d="M42.5 42.0 c-1.9 4.8 4.4 8.4 7.3 12.0 M53.7 41.3 c-2.5 -3.2 0.4 -5.6 0.6 -8.0 M53.9 43.2 c-0.3 -5.4 1.1 -9.5 1.8 -13.5 M51.6 42.9 c-2.8 -6.5 -1.3 -11.3 -2.2 -16.1 M56.1 42.4 c-1.8 4.2 2.5 7.4 4.1 10.6 M35.5 39.6 c-1.3 -5.7 1.5 -10.0 2.5 -14.3 M59.9 46.0 c-1.6 -5.9 0.5 -10.4 0.8 -14.8 M37.2 37.6 c-0.7 -4.6 4.3 -8.0 7.2 -11.4 M58.7 44.6 c-2.7 -3.7 4.9 -6.5 8.1 -9.3 M40.0 43.4 c1.7 3.1 2.7 5.5 4.6 7.8 M36.6 37.8 c2.5 2.9 1.2 5.0 1.9 7.2 M32.3 43.4 c-1.9 -3.1 3.9 -5.4 6.6 -7.7 M45.9 41.0 c-0.5 -7.1 3.7 -12.5 6.2 -17.8 M40.3 40.6 c2.8 -2.8 4.4 -4.9 7.4 -7.0 M47.0 46.0 c2.1 -3.7 1.0 -6.5 1.7 -9.3 M48.5 37.9 c1.6 -3.7 0.1 -6.5 0.1 -9.3 M38.5 39.7 c0.8 -3.1 -0.3 -5.5 -0.5 -7.8 M28.5 40.3 c2.0 3.4 2.4 5.9 4.0 8.4 M32.3 40.5 c0.7 -4.2 -0.2 -7.3 -0.3 -10.4 M51.2 38.4 c-0.1 -5.8 1.0 -10.2 1.7 -14.6 M30.5 37.4 c-1.6 -3.0 5.1 -5.2 8.6 -7.4 M50.5 39.3 c1.3 4.1 -0.5 7.2 -0.9 10.2 M30.2 39.1 c-1.8 -4.0 4.8 -7.1 8.0 -10.1 M28.5 39.4 c-1.3 3.9 -1.5 6.8 -2.4 9.7 M45.0 45.8 c2.9 -4.4 4.6 -7.7 7.7 -11.0 M49.0 43.2 c-0.2 -5.4 4.8 -9.4 8.1 -13.5 M39.4 39.8 c-0.1 -2.9 2.8 -5.1 4.6 -7.2 M51.4 39.9 c1.4 -3.1 2.1 -5.5 3.6 -7.8 M56.8 43.6 c-0.9 -6.3 4.8 -11.0 8.0 -15.7 M49.9 45.1 c-0.0 7.0 -1.6 12.2 -2.6 17.4 M28.5 43.0 c-2.5 5.4 2.6 9.4 4.3 13.4 M48.5 45.9 c1.4 6.0 1.0 10.5 1.7 15.0 M46.6 41.0 c-1.1 -5.1 1.9 -8.9 3.2 -12.7 M30.8 37.2 c2.5 -5.0 2.6 -8.7 4.4 -12.5 M36.2 37.1 c0.1 3.4 2.6 6.0 4.3 8.6 M52.1 40.1 c-0.6 5.0 -0.1 8.7 -0.1 12.5 M36.0 42.7 c0.5 -6.7 1.0 -11.7 1.6 -16.7 M38.1 38.2 c-2.8 4.3 4.6 7.6 7.7 10.9 M30.1 45.8 c2.6 -3.3 1.6 -5.8 2.7 -8.2 M54.6 40.4 c2.1 5.8 3.4 10.1 5.6 14.4 M48.0 39.9 c1.1 -4.0 2.6 -7.0 4.3 -10.1 M37.0 40.2 c-1.9 -5.6 1.1 -9.8 1.9 -14.1 M52.6 39.4 c-2.3 -6.3 5.3 -11.0 8.8 -15.8 M31.5 41.8 c-1.8 7.0 3.1 12.3 5.2 17.5 M43.2 38.6 c-2.8 -6.1 2.1 -10.7 3.4 -15.3 M35.2 44.0 c2.4 -4.5 3.9 -7.9 6.5 -11.3 M30.8 45.4 c0.8 3.4 1.5 5.9 2.4 8.4 M57.1 40.4 c-1.8 4.8 2.9 8.5 4.8 12.1 M51.1 44.4 c2.9 -3.7 4.7 -6.5 7.8 -9.3 M59.3 41.8 c-2.9 4.0 3.4 6.9 5.6 9.9 M44.2 37.3 c-0.1 5.2 3.7 9.1 6.2 13.1 M28.9 44.3 c0.2 -4.7 -1.5 -8.2 -2.6 -11.7 M50.0 45.2 c1.3 3.5 1.9 6.0 3.2 8.6 M54.9 43.2 c1.5 5.3 3.2 9.4 5.3 13.4 M42.1 42.0 c0.4 -5.1 4.3 -8.9 7.1 -12.8 M38.0 40.4 c0.3 -4.1 -0.8 -7.2 -1.3 -10.3 M36.7 41.5 c0.6 5.2 1.8 9.0 3.0 12.9 M28.9 45.7 c-2.3 5.2 5.3 9.1 8.9 13.0 M31.0 38.5 c2.5 4.6 5.1 8.1 8.5 11.6 M36.6 41.3 c2.6 -4.3 4.7 -7.5 7.8 -10.7"/>
+          </g>
+          <path d="M8 42 Q80 40 150 25" fill="none" stroke="#bcc7b7" stroke-width="0.9" stroke-linecap="round"/>
+          <path d="M8 42 L30 41.4" stroke="#b4c0af" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="notice-lift" style="padding:22px 26px; background:var(--cream);">
+        <p style="font-size:0.72rem; color:var(--green-main); letter-spacing:0.2em; margin-bottom:6px;">お知らせ</p>
+        <p style="font-size:0.95rem; color:var(--green-deep); font-weight:500; line-height:2;">1月から<br>円山公園駅近くの会場の<br>グループレッスンは<br><span style="font-size:1.15rem;">13:00開始</span>になります</p>
+        <p style="font-size:0.82rem; color:var(--text-sub); line-height:2; margin-top:4px;">大通駅近くの会場は<br>これまでどおり14:30開始です</p>
+      </div>
+      </div>
     </div>
     <div class="reveal" style="border-top:1px solid #d8e4d8; padding: 32px 0; transition-delay:0.1s;">
       <div style="margin-bottom:12px;">
@@ -456,7 +535,7 @@
   <div class="reveal" style="margin-top: 8px;">
     <p style="font-size:0.78rem; color:var(--text-sub); line-height:2.2; opacity:0.8;">※ 日程は変更になる場合があります<br>詳細・お申し込みはフォームよりお問い合わせください</p>
     <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 開催場所はお申し込みされた方に個別にお知らせします</p>
-    <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 11月10日・24日の会場は大通駅近くです<br>※ 12月11日・12日・14日・18日・25日・26日の会場は円山公園駅近くです<br>※ 12月8日・22日の会場は大通駅近くです<br>※ 12月11日（金）20:00〜21:00のオンラインレッスンは、12月4日（金）の振り替えです<br>※ カレンダーに載せている個人セッションは、円山公園駅近くの会場で承ります（15:15〜・要予約）。グループレッスンに参加されなくても、個人セッションのみでお申し込みいただけます<br>※ 個人セッションは、ほかの日時・会場でも承ります。お気軽にお問い合わせください</p>
+    <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 12月11日・12日・14日・18日・25日・26日の会場は円山公園駅近くです<br>※ 12月8日・22日の会場は大通駅近くです<br>※ 1月19日・26日の会場は大通駅近くです<br>※ 1月22日・29日・30日の会場は円山公園駅近くです<br>※ 12月11日（金）20:00〜21:00のオンラインレッスンは、12月4日（金）の振り替えです<br>※ カレンダーに載せている個人セッションは、円山公園駅近くの会場で承ります（12月は15:15〜、1月は15:00〜・要予約）。グループレッスンに参加されなくても、個人セッションのみでお申し込みいただけます<br>※ 個人セッションは、ほかの日時・会場でも承ります。お気軽にお問い合わせください</p>
   </div>
 </section>
 
@@ -481,7 +560,7 @@
         <h3 class="serif" style="font-size:1rem; color:var(--green-deep); font-weight:400;">グループレッスン</h3>
         <span class="playfair" style="font-size:1.4rem; color:var(--green-deep);">¥2,500</span>
       </div>
-      <p style="font-size:0.95rem; color:var(--text-sub); line-height:2.2;">約90分<br>11月・12月会場：札幌市営地下鉄 円山公園駅近く、および大通駅近くの2か所<br>※詳細はお申し込み後にお知らせします<br>日程につきましては、カレンダーでご確認ください</p>
+      <p style="font-size:0.95rem; color:var(--text-sub); line-height:2.2;">約90分<br>12月・1月会場：札幌市営地下鉄 円山公園駅近く、および大通駅近くの2か所<br>※詳細はお申し込み後にお知らせします<br>日程につきましては、カレンダーでご確認ください</p>
     </div>
 
     <div class="reveal" style="border-top:1px solid #d8e4d8; padding: 32px 0; transition-delay:0.15s;">
@@ -720,6 +799,20 @@
     });
   }, { threshold: 0.12 });
   targets.forEach(el => observer.observe(el));
+
+  const notices = document.querySelectorAll('.notice-wrap');
+  const noticeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('lifted'), 300);
+        noticeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  notices.forEach(el => {
+    noticeObserver.observe(el);
+    el.querySelector('.notice-lift').addEventListener('animationend', () => el.classList.add('settled'));
+  });
 </script>
 
 <script>
@@ -791,6 +884,14 @@ const lessonEvents = [
   { title: '個人セッション 15:15〜', date: '2026-12-18', className: 'fc-event-private' },
   { title: '個人セッション 15:15〜', date: '2026-12-25', className: 'fc-event-private' },
   { title: '個人セッション 15:15〜', date: '2026-12-26', className: 'fc-event-private' },
+  { title: 'グループレッスン 14:30〜16:00', date: '2027-01-19' },
+  { title: 'グループレッスン 14:30〜16:00', date: '2027-01-26' },
+  { title: 'グループレッスン 13:00〜14:30', date: '2027-01-22' },
+  { title: 'グループレッスン 13:00〜14:30', date: '2027-01-29' },
+  { title: 'グループレッスン 13:00〜14:30', date: '2027-01-30' },
+  { title: '個人セッション 15:00〜', date: '2027-01-22', className: 'fc-event-private' },
+  { title: '個人セッション 15:00〜', date: '2027-01-29', className: 'fc-event-private' },
+  { title: '個人セッション 15:00〜', date: '2027-01-30', className: 'fc-event-private' },
 ];
 /* ===================================================*/
 

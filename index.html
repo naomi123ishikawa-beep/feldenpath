@@ -338,10 +338,11 @@
     font-family: 'Noto Sans JP', sans-serif; font-weight: 400;
     font-size: 0.8rem; letter-spacing: 0.1em;
     color: var(--green-deep); text-decoration: none;
-    padding: 10px 9px; white-space: nowrap;
+    padding: 10px clamp(3px, 1.6vw, 9px); white-space: nowrap;
     transition: opacity 0.3s ease;
   }
   .site-nav a:hover { opacity: 0.6; }
+  @media (max-width: 359px) { .site-nav a { letter-spacing: 0; } }
   section[id], h2[id] { scroll-margin-top: 130px; }
   h2#price { scroll-margin-top: 200px; }
   /* スマホで言葉の途中で折り返さない（<wbr> の位置で折り返す） */
@@ -361,6 +362,7 @@
     <a href="#lesson">レッスン</a>
     <a href="#schedule">日程</a>
     <a href="#price">料金</a>
+    <a href="#voice">体験談</a>
     <a href="#profile">プロフィール</a>
     <a href="#faq">Q&amp;A</a>
   </nav>
@@ -660,7 +662,7 @@
 </section>
 
 <!-- ========== 4. お客様の声 ========== -->
-<section style="background: var(--cream); padding: 80px 32px;">
+<section id="voice" style="background: var(--cream); padding: 80px 32px;">
   <div class="reveal">
     <span class="section-label" style="margin-bottom: 16px;">VOICE</span>
     <h2 class="serif" style="font-size: 1.25rem; color: var(--green-deep); font-weight: 400; line-height: 2; margin-bottom: 56px;">受講された方の声</h2>

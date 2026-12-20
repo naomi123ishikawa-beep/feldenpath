@@ -20,7 +20,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
 <style>
   :root {
     --green-deep: #3a5a3a;
@@ -146,117 +145,12 @@
   }
   .service-item.visible { opacity: 1; transform: translateY(0); }
 
-  /* FullCalendar カスタムスタイル */
-  .fc {
-    font-family: 'Noto Sans JP', sans-serif;
-    font-weight: 300;
-    font-size: 0.82rem;
-    letter-spacing: 0.03em;
-  }
-  .fc .fc-toolbar-title {
-    font-family: 'Noto Serif JP', serif;
-    font-size: 1rem;
-    font-weight: 400;
-    color: var(--green-deep);
-    letter-spacing: 0.1em;
-  }
-  .fc .fc-button {
-    background: transparent;
-    border: 1px solid var(--green-soft);
-    color: var(--green-main);
-    font-family: 'Noto Sans JP', sans-serif;
-    font-weight: 300;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    padding: 4px 10px;
-    border-radius: 1px;
-    box-shadow: none;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .fc .fc-button:hover {
-    background: var(--green-soft);
-    border-color: var(--green-soft);
-    color: var(--green-deep);
-  }
-  .fc .fc-button-primary:not(:disabled).fc-button-active,
-  .fc .fc-button-primary:not(:disabled):active {
-    background: var(--green-main);
-    border-color: var(--green-main);
-    color: #fff;
-  }
-  .fc .fc-col-header-cell {
-    background: var(--green-bg);
-    font-weight: 300;
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: var(--text-sub);
-    padding: 7px 0;
-    border-color: #e0e8e0;
-  }
-  .fc .fc-daygrid-day { border-color: #e0e8e0; }
-  .fc .fc-daygrid-day-number {
-    color: var(--text-sub);
-    font-size: 0.95rem;
-    font-weight: 300;
-    padding: 5px 7px;
-  }
-  .fc .fc-day-today { background: rgba(90,138,90,0.06) !important; }
-  .fc .fc-day-today .fc-daygrid-day-number {
-    color: var(--green-deep);
-    font-weight: 500;
-  }
-  .fc .fc-daygrid-event {
-    background: var(--green-main);
-    border: none;
-    border-radius: 1px;
-    font-size: 0.58rem;
-    font-weight: 300;
-    letter-spacing: 0.04em;
-    padding: 1px 4px;
-    color: #fff;
-  }
-  .fc .fc-daygrid-event .fc-event-main { width: 100%; }
-  .fc .fc-daygrid-event .fc-event-main-frame { justify-content: center; }
-  .fc .fc-daygrid-event .fc-event-title-container { flex: unset; text-align: center; width: 100%; }
-  .fc .fc-daygrid-event .fc-event-title { text-align: center; }
-  .fc .fc-daygrid-event.fc-event-online { background: #8a6a8a; font-size: 0.44rem; }
-  .fc .fc-daygrid-event.fc-event-private { background: #a09060; }
-  .fc .fc-daygrid-event.fc-event-orange { background: #c97c30; font-size: 0.44rem; }
-  .fc .fc-daygrid-event.fc-event-private.fc-event-full { background: #d4cbb8; color: rgba(90,80,60,0.6); }
-  .fc .fc-scrollgrid { border-color: #e0e8e0; }
-  .fc .fc-toolbar { margin-bottom: 16px; }
-  .fc-day-sat .fc-daygrid-day-number { color: #5a7a9a; }
-  .fc-day-sun .fc-daygrid-day-number { color: #b03030; }
-  .fc-col-header-cell.fc-day-sun { color: #b03030; }
   .calendar-wrapper {
     background: #fff;
     border: 1px solid var(--green-soft);
     border-radius: 2px;
     padding: 20px;
     margin-bottom: 24px;
-  }
-  .calendar-legend {
-    display: flex;
-    gap: 20px;
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid #e0e8e0;
-    flex-wrap: wrap;
-  }
-  .calendar-legend-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.68rem;
-    color: var(--text-sub);
-    letter-spacing: 0.06em;
-  }
-  .calendar-legend-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 1px;
-    flex-shrink: 0;
   }
   .service-item:last-child { border-bottom: 1px solid #d8e4d8; }
 
@@ -283,16 +177,13 @@
     opacity: 0; pointer-events: none; z-index: 2;
   }
   .notice-wrap.lifted .notice-feather {
-    animation: feather-fall 4.5s ease-in-out forwards, feather-melt 1.8s ease-out 4.3s forwards;
+    animation: feather-fall 1.7s ease-in-out forwards, feather-melt 0.6s ease-out 1.6s forwards;
   }
   @keyframes feather-fall {
-    0%   { opacity: 0; transform: translate(-40px, -230px) rotate(-16deg); }
-    8%   { opacity: 1; }
-    22%  { transform: translate(44px, -180px) rotate(14deg); }
-    40%  { transform: translate(-36px, -122px) rotate(-12deg); }
-    58%  { transform: translate(26px, -70px) rotate(9deg); }
-    76%  { transform: translate(-13px, -28px) rotate(-5deg); }
-    90%  { transform: translate(4px, -7px) rotate(2deg); }
+    0%   { opacity: 0; transform: translate(-34px, -150px) rotate(-14deg); }
+    12%  { opacity: 1; }
+    38%  { transform: translate(30px, -92px) rotate(11deg); }
+    72%  { transform: translate(-14px, -32px) rotate(-6deg); }
     100% { opacity: 1; transform: translate(0, 0) rotate(0); }
   }
   @keyframes feather-melt {
@@ -306,7 +197,7 @@
     clip-path: circle(0 at 50% 50%);
   }
   .notice-wrap.lifted .notice-lift {
-    animation: space-open 2.8s cubic-bezier(.4, 0, .2, 1) 4.4s forwards;
+    animation: space-open 1s cubic-bezier(.4, 0, .2, 1) 1.1s forwards;
   }
   .notice-wrap.settled .notice-lift {
     animation: none; clip-path: none;
@@ -317,11 +208,11 @@
     from { clip-path: circle(0 at 50% 50%); }
     to   { clip-path: circle(80% at 50% 50%); }
   }
-  .notice-lift > * { opacity: 0; filter: blur(2px); transition: opacity 2s ease, filter 2s ease; }
+  .notice-lift > * { opacity: 0; filter: blur(2px); transition: opacity 0.6s ease, filter 0.6s ease; }
   .notice-wrap.lifted .notice-lift > * { opacity: 1; filter: blur(0); }
-  .notice-wrap.lifted .notice-lift > *:nth-child(1) { transition-delay: 5.9s; }
-  .notice-wrap.lifted .notice-lift > *:nth-child(2) { transition-delay: 6.5s; }
-  .notice-wrap.lifted .notice-lift > *:nth-child(3) { transition-delay: 7.2s; }
+  .notice-wrap.lifted .notice-lift > *:nth-child(1) { transition-delay: 1.3s; }
+  .notice-wrap.lifted .notice-lift > *:nth-child(2) { transition-delay: 1.4s; }
+  .notice-wrap.lifted .notice-lift > *:nth-child(3) { transition-delay: 1.6s; }
   @media (prefers-reduced-motion: reduce) {
     .notice-feather { display: none; }
     .notice-lift { clip-path: none; }
@@ -348,6 +239,63 @@
   /* スマホで言葉の途中で折り返さない（<wbr> の位置で折り返す） */
   section:not(#cta) p, section:not(#cta) h3, details summary .serif { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
   .nb { white-space: nowrap; }
+
+  /* ===== カレンダー（スマホは縦に、パソコンは左右に並ぶ） ===== */
+  #private-note { display: none; }
+  .mcal { max-width: 520px; margin: 0 auto; }
+  @media (max-width: 640px) {
+    .calendar-wrapper { margin-left: -16px; margin-right: -16px; padding: 18px 14px 8px; }
+  }
+  @media (min-width: 860px) {
+    .calendar-wrapper { max-width: 960px; margin-left: auto; margin-right: auto; padding: 32px 36px; }
+    .mcal { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+    .mcal-left { position: sticky; top: 150px; }
+    .mcal-right > :first-child { border-top: 0; }
+  }
+  .mcal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .mcal-title { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; color: var(--green-deep); letter-spacing: 0.08em; }
+  .mcal-nav { width: 48px; height: 48px; border: 1px solid var(--green-soft); border-radius: 50%; background: #fff; color: var(--green-deep); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+  .mcal-nav:disabled { opacity: 0.25; cursor: default; }
+  .mcal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
+  .mcal-w { font-size: 0.8rem; color: var(--text-sub); line-height: 2.2; }
+  .mcal-d { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; height: 52px; padding: 3px 0 0; border: 0; background: none; font: inherit; font-size: 1.05rem; line-height: 32px; letter-spacing: 0; color: #66736a; }
+  button.mcal-d { font-weight: 500; color: var(--text-main); cursor: pointer; }
+  .mcal-n { display: block; flex: none; width: 34px; max-width: 100%; height: 34px; border-radius: 50%; box-sizing: border-box; line-height: 34px; }
+  /* グループ＝緑／オンライン＝オレンジ／両方＝斜めに半分ずつ */
+  .has-group .mcal-n { background: #2f6b3a; color: #fff; }
+  .has-online .mcal-n { background: #cc7a42; color: #fff; }
+  .has-group.has-online .mcal-n { background: linear-gradient(135deg, #2f6b3a 50%, #cc7a42 50.5%); }
+  .mcal-d.is-on .mcal-n { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #66736a; }
+  .mcal-today { display: block; font-size: 0.68rem; line-height: 1.3; color: var(--text-main); }
+  .mcal-d.is-past { opacity: 0.5; }
+  .mcal-sat { color: #4a6c8e; } .mcal-sun { color: #b03030; }
+  .t-group { --c: #2f6b3a; } .t-online { --c: #cc7a42; } .t-private { --c: #8a6d1f; }
+  .mcal-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin: 8px 0 18px; font-size: 0.78rem; color: var(--text-sub); letter-spacing: 0; }
+  .mcal-key span { display: flex; align-items: center; gap: 5px; }
+  .mcal-key i { width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2f6b3a; }
+  .mcal-key .t-online i { background: #cc7a42; }
+  .mcal-key .t-both i { background: linear-gradient(135deg, #2f6b3a 50%, #cc7a42 50.5%); }
+  .mcal-day { display: flex; gap: 12px; padding: 16px 6px; border-top: 1px solid #d8e4d8; scroll-margin-top: 150px; transition: background 0.4s; }
+  .mcal-day.is-on { background: #f3f1ea; }
+  .mcal-date { flex: 0 0 48px; text-align: center; color: var(--green-deep); line-height: 1.3; letter-spacing: 0; }
+  .mcal-date b { display: block; font-family: 'Noto Serif JP', serif; font-weight: 500; font-size: 1.65rem; }
+  .mcal-date small { font-size: 0.85rem; }
+  .mcal-date.mcal-sat { color: #4a6c8e; } .mcal-date.mcal-sun { color: #b03030; }
+  .mcal-items { flex: 1; min-width: 0; display: grid; gap: 14px; }
+  .mcal-ev { border-left: 4px solid var(--c); padding-left: 12px; line-height: 1.6; letter-spacing: 0.02em; }
+  .mcal-ev div { display: inline-block; padding: 1px 10px; border-radius: 3px; font-size: 0.9rem; font-weight: 500; color: #fff; background: var(--c); }
+  .mcal-ev.t-online div { background: #f3d3b8; color: #6b3a1a; }
+  .mcal-ev strong { display: block; font-size: 1.15rem; font-weight: 500; color: var(--text-main); }
+  .mcal-ev span { display: block; font-size: 0.85rem; color: var(--text-sub); }
+  .mcal-ev em { display: block; margin-bottom: 4px; font-family: 'Noto Serif JP', serif; font-style: normal; font-weight: 500; font-size: 1.1rem; color: #9a5526; letter-spacing: 0.06em; }
+  .mcal-ev .mcal-info { color: var(--text-main); font-weight: 500; }
+  .mcal-ev .mcal-full { color: #8b0000; font-weight: 500; }
+  .mcal-ev.is-full strong { color: #7b827b; }
+  .pnote { margin-top: 16px; padding: 16px 14px; background: var(--green-bg); border-left: 4px solid #b9c4b6; }
+  .pnote b { display: block; font-size: 1rem; font-weight: 500; color: var(--text-main); line-height: 1.8; }
+  .pnote p { font-size: 0.9rem; line-height: 1.9; color: var(--text-sub); }
+  .mcal .pnote { margin: 0 0 18px; }
+  .mcal-empty { padding: 24px 8px; border-top: 1px solid #d8e4d8; text-align: center; font-size: 0.95rem; }
 </style>
 </head>
 <body style="padding-bottom: 90px;">
@@ -519,7 +467,7 @@
         </svg>
         <div class="notice-lift" style="padding:22px 26px; background:var(--cream);">
         <p style="font-size:0.72rem; color:var(--green-main); letter-spacing:0.2em; margin-bottom:6px;">お知らせ</p>
-        <p style="font-size:0.95rem; color:var(--green-deep); font-weight:500; line-height:2;">1月から<br>円山公園駅近くの会場の<br>グループレッスンは<br><span style="font-size:1.15rem;">13:00開始</span>になります</p>
+        <p style="font-size:0.95rem; color:var(--green-deep); font-weight:500; line-height:2;">1月から<br><span class="nb">円山会館</span><wbr><span class="nb">（円山公園駅近く）の</span><br>グループレッスンは<br><span style="font-size:1.15rem;">13:00開始</span>になります</p>
         <p style="font-size:0.82rem; color:var(--text-sub); line-height:2; margin-top:4px;">大通駅近くの会場は<br>これまでどおり14:30開始です</p>
       </div>
       </div>
@@ -547,27 +495,17 @@
   </div>
 
   <div class="reveal calendar-wrapper">
-    <div id="calendar"></div>
-    <div class="calendar-legend">
-      <div class="calendar-legend-item">
-        <div class="calendar-legend-dot" style="background: var(--green-main);"></div>
-        グループレッスン
-      </div>
-      <div class="calendar-legend-item">
-        <div class="calendar-legend-dot" style="background: #8a6a8a;"></div>
-        オンラインレッスン
-      </div>
-      <div class="calendar-legend-item">
-        <div class="calendar-legend-dot" style="background: #a09060;"></div>
-        個人セッション
-      </div>
+    <div id="mcal" class="mcal"></div>
+    <div id="private-note" class="pnote">
+      <b>個人セッションは 随時受付</b>
+      <p>日時や<wbr>会場は、<wbr>お気軽に<wbr>ご相談ください</p>
     </div>
   </div>
 
   <div class="reveal" style="margin-top: 8px;">
     <p style="font-size:0.78rem; color:var(--text-sub); line-height:2.2; opacity:0.8;">※ 日程は<wbr>変更になる<wbr>場合が<wbr>あります<br>詳細・お申し込みは<wbr>フォームより<wbr>お問い合わせください</p>
-    <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 開催場所は<wbr>お申し込みされた<wbr>方に<wbr>個別に<wbr>お知らせします</p>
-    <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 12月11日・<wbr>12日・<wbr>14日・<wbr>18日・<wbr>25日・<wbr>26日の<wbr>会場は<wbr>円山公園駅近くです<br>※ 12月8日・<wbr>22日の<wbr>会場は<wbr>大通駅近くです<br>※ 1月19日・<wbr>26日の<wbr>会場は<wbr>大通駅近くです<br>※ 1月22日・<wbr>29日・<wbr>30日の<wbr>会場は<wbr>円山公園駅近くです<br>※ <span class="nb">12月11日（金）</span><wbr><span class="nb">20:00〜21:00</span>の<wbr>オンラインレッスンは、<wbr><span class="nb">12月4日（金）</span>の<wbr>振り替えです<br>※ 1月の<wbr>オンラインレッスンは、<wbr><span class="nb">1月2日（土）20:00〜</span><wbr><span class="nb">（1月1日の振り替え）、</span><wbr><span class="nb">11日（月・祝）20:00〜</span><wbr><span class="nb">（6日の振り替え）、</span><wbr><span class="nb">20日（水）10:00〜、</span><wbr><span class="nb">22日（金）20:00〜</span><wbr><span class="nb">（15日の振り替え）、</span><wbr><span class="nb">29日（金）20:00〜</span>です<br>※ カレンダーに<wbr>載せている<wbr>個人セッションは、<wbr>円山公園駅近くの<wbr>会場で<wbr>承ります<wbr><span class="nb">（12月は<wbr>15:15〜、</span><wbr><span class="nb">1月は<wbr>15:00〜</span>・<wbr>要予約）。<wbr>グループレッスンに<wbr>参加されなくても、<wbr>個人セッションのみで<wbr>お申し込み<wbr>いただけます<br>※ 個人セッションは、<wbr>ほかの<wbr>日時・<wbr>会場でも<wbr>承ります。<wbr>お気軽に<wbr>お問い合わせください</p>
+    <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 会場の<wbr>詳しい<wbr>場所は、<wbr>お申し込みされた<wbr>方に<wbr>個別に<wbr>お知らせします</p>
+    <p style="font-size:0.78rem; color:var(--green-main); line-height:2.2; margin-top:12px;">※ 円山公園駅近くの<wbr>会場：<wbr><span class="nb">12月25日・26日</span><br>※ 円山会館<wbr><span class="nb">（円山公園駅近く）：</span><wbr><span class="nb">1月22日・29日・30日</span><br>※ 大通駅近くの<wbr>会場：<wbr><span class="nb">12月22日、</span><wbr><span class="nb">1月19日・26日</span><br>※ 1月の<wbr>オンラインレッスンは、<wbr><span class="nb">2日（土）・</span><wbr><span class="nb">11日（月・祝）・</span><wbr><span class="nb">22日（金）が</span><wbr>振り替え日です<br>※ 個人セッションのみの<wbr>お申し込みも<wbr>承ります<wbr><span class="nb">（要予約）</span></p>
   </div>
 </section>
 
@@ -592,7 +530,7 @@
         <h3 class="serif" style="font-size:1rem; color:var(--green-deep); font-weight:400;">グループレッスン</h3>
         <span class="playfair" style="font-size:1.4rem; color:var(--green-deep);">¥2,500</span>
       </div>
-      <p style="font-size:0.95rem; color:var(--text-sub); line-height:2.2;">約90分<br><span class="nb">12月・1月会場：</span><wbr>札幌市営<wbr>地下鉄 円山公園駅近く、<wbr>および<wbr>大通駅近くの<wbr>2か所<br>※詳細は<wbr>お申し込み後に<wbr>お知らせします<br>日程に<wbr>つきましては、<wbr>カレンダーで<wbr>ご確認ください</p>
+      <p style="font-size:0.95rem; color:var(--text-sub); line-height:2.2;">約90分<br><span class="nb">12月・1月会場：</span><wbr>札幌市営<wbr>地下鉄 円山公園駅近く<wbr><span class="nb">（1月からは<wbr>円山会館）、</span><wbr>および<wbr>大通駅近くの<wbr>2か所<br>※詳細は<wbr>お申し込み後に<wbr>お知らせします<br>日程に<wbr>つきましては、<wbr>カレンダーで<wbr>ご確認ください</p>
     </div>
 
     <div class="reveal" style="border-top:1px solid #d8e4d8; padding: 32px 0; transition-delay:0.15s;">
@@ -852,7 +790,7 @@
   const noticeObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('lifted'), 300);
+        setTimeout(() => entry.target.classList.add('lifted'), 100);
         noticeObserver.unobserve(entry.target);
       }
     });
@@ -872,6 +810,9 @@
    className : スタジオ → 省略
               オンライン → 'fc-event-online'
               個人      → 'fc-event-private'
+   place     : 会場（カレンダーの一覧に表示。省略できます）
+   special   : 「年末スペシャル」など特別な回の名前（省略できます）
+   info      : 「ヨガマット不要」などのひとこと（省略できます）
    ===================================================*/
 const lessonEvents = [
   { title: 'スタジオ 14:30〜16:00', date: '2026-07-14' },
@@ -913,98 +854,121 @@ const lessonEvents = [
   { title: 'グループレッスン 13:30〜15:00', date: '2026-11-21' },
   { title: 'グループレッスン 14:30〜16:00', date: '2026-11-10' },
   { title: 'グループレッスン 14:30〜16:00', date: '2026-11-24' },
-  { title: 'グループレッスン 14:30〜16:00', date: '2026-12-08' },
-  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-11' },
-  { title: 'グループレッスン 10:00〜11:30', date: '2026-12-12' },
-  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-14' },
-  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-18' },
-  { title: 'グループレッスン 14:30〜16:00', date: '2026-12-22' },
-  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-25' },
-  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-26' },
+  { title: 'グループレッスン 14:30〜16:00', date: '2026-12-08', place: '大通駅近く' },
+  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-11', place: '円山公園駅近く' },
+  { title: 'グループレッスン 10:00〜11:30', date: '2026-12-12', place: '円山公園駅近く' },
+  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-14', place: '円山公園駅近く' },
+  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-18', place: '円山公園駅近く' },
+  { title: 'グループレッスン 14:30〜16:00', date: '2026-12-22', place: '大通駅近く' },
+  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-25', place: '円山公園駅近く' },
+  { title: 'グループレッスン 13:30〜15:00', date: '2026-12-26', place: '円山公園駅近く', special: '年末スペシャル', info: 'ヨガマット不要' },
   { title: 'オンライン 10:00〜11:00', date: '2026-12-02', className: 'fc-event-online' },
   { title: 'オンライン 20:00〜21:00', date: '2026-12-11', className: 'fc-event-online' },
   { title: 'オンライン 10:00〜11:00', date: '2026-12-16', className: 'fc-event-online' },
   { title: 'オンライン 20:00〜21:00', date: '2026-12-18', className: 'fc-event-online' },
   { title: '個人セッション 15:15〜', date: '2026-11-20', className: 'fc-event-private' },
   { title: '個人セッション 15:15〜 ご予約済み', date: '2026-11-21', className: 'fc-event-private fc-event-full' },
-  { title: '個人セッション 15:15〜', date: '2026-12-11', className: 'fc-event-private' },
-  { title: '個人セッション 15:15〜', date: '2026-12-14', className: 'fc-event-private' },
-  { title: '個人セッション 15:15〜', date: '2026-12-18', className: 'fc-event-private' },
-  { title: '個人セッション 15:15〜', date: '2026-12-25', className: 'fc-event-private' },
-  { title: '個人セッション 15:15〜', date: '2026-12-26', className: 'fc-event-private' },
-  { title: 'グループレッスン 14:30〜16:00', date: '2027-01-19' },
-  { title: 'グループレッスン 14:30〜16:00', date: '2027-01-26' },
-  { title: 'グループレッスン 13:00〜14:30', date: '2027-01-22' },
-  { title: 'グループレッスン 13:00〜14:30', date: '2027-01-29' },
-  { title: 'グループレッスン 13:00〜14:30', date: '2027-01-30' },
+  { title: '個人セッション 15:15〜', date: '2026-12-11', place: '円山公園駅近く', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜', date: '2026-12-14', place: '円山公園駅近く', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜', date: '2026-12-18', place: '円山公園駅近く', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜', date: '2026-12-25', place: '円山公園駅近く', className: 'fc-event-private' },
+  { title: '個人セッション 15:15〜', date: '2026-12-26', place: '円山公園駅近く', className: 'fc-event-private' },
+  { title: 'グループレッスン 14:30〜16:00', date: '2027-01-19', place: '大通駅近く' },
+  { title: 'グループレッスン 14:30〜16:00', date: '2027-01-26', place: '大通駅近く' },
+  { title: 'グループレッスン 13:00〜14:30', date: '2027-01-22', place: '円山会館（円山公園駅近く）' },
+  { title: 'グループレッスン 13:00〜14:30', date: '2027-01-29', place: '円山会館（円山公園駅近く）' },
+  { title: 'グループレッスン 13:00〜14:30', date: '2027-01-30', place: '円山会館（円山公園駅近く）' },
   { title: 'オンライン 20:00〜21:00', date: '2027-01-02', className: 'fc-event-online' },
   { title: 'オンライン 20:00〜21:00', date: '2027-01-11', className: 'fc-event-online' },
   { title: 'オンライン 10:00〜11:00', date: '2027-01-20', className: 'fc-event-online' },
   { title: 'オンライン 20:00〜21:00', date: '2027-01-22', className: 'fc-event-online' },
   { title: 'オンライン 20:00〜21:00', date: '2027-01-29', className: 'fc-event-online' },
-  { title: '個人セッション 15:00〜', date: '2027-01-22', className: 'fc-event-private' },
-  { title: '個人セッション 15:00〜', date: '2027-01-29', className: 'fc-event-private' },
-  { title: '個人セッション 15:00〜', date: '2027-01-30', className: 'fc-event-private' },
+  { title: '個人セッション 15:00〜', date: '2027-01-22', place: '円山会館（円山公園駅近く）', className: 'fc-event-private' },
+  { title: '個人セッション 15:00〜', date: '2027-01-29', place: '円山会館（円山公園駅近く）', className: 'fc-event-private' },
+  { title: '個人セッション 15:00〜', date: '2027-01-30', place: '円山会館（円山公園駅近く）', className: 'fc-event-private' },
 ];
+/* 個人セッションは随時受付のため、カレンダーの日付には出しません */
+const groupEvents = lessonEvents.filter(ev => ev.className === undefined || !ev.className.includes('fc-event-private'));
 /* ===================================================*/
 
+</script>
+
+<script>
+/* カレンダー：上の lessonEvents をそのまま使うので、予定の編集は1か所だけです */
 document.addEventListener('DOMContentLoaded', function() {
-  const calendarEl = document.getElementById('calendar');
-  const calendar = new FullCalendar.Calendar(calendarEl, {
-    initialView: 'dayGridMonth',
-    locale: 'ja',
-    firstDay: 1,
-    headerToolbar: {
-      left: 'prev',
-      center: 'title',
-      right: 'next'
-    },
-    events: lessonEvents,
-    eventDataTransform: function(ev) {
-      const m = ev.title.match(/(\d{1,2}):(\d{2})/);
-      ev.sortTime = m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 9999;
-      return ev;
-    },
-    eventOrder: 'sortTime,title',
-    eventClick: function() {},
-    eventContent: function(arg) {
-      const name = arg.event.title.split(' ')[0];
-      if (name === 'スマイルオレンジ講座（幌西ほうおん）') {
-        return { html: '<div style="width:120%; text-align:left; padding:1px 0; line-height:1.4; font-size:0.38rem; margin-left:-4px;">スマイルオレンジ講座<br>（幌西ほうおん）</div>' };
-      }
-      return { html: '<div style="width:100%; text-align:center; padding:1px 0;">' + name + '</div>' };
-    },
-    eventDidMount: function(arg) {
-      const parts = arg.event.title.split(' ');
-      const time = parts.slice(1).join(' ');
-      if (time) {
-        const timeEl = document.createElement('div');
-        timeEl.style.cssText = 'font-size:0.48rem; color:#3a4a3a; letter-spacing:0.05em; text-align:center; padding:2px 0 3px; line-height:1;';
-        if (time.includes('満席')) {
-          timeEl.innerHTML = time.replace('満席', '<span style="color:#8b0000;">満席</span>');
-        } else if (time.includes('ご予約済み')) {
-          timeEl.style.lineHeight = '1.5';
-          timeEl.innerHTML = time.replace(' ご予約済み', '').replace('ご予約済み', '') + '<br><span style="color:#8b0000;">ご予約済み</span>';
-        } else {
-          timeEl.textContent = time;
-        }
-        const harness = arg.el.closest('.fc-daygrid-event-harness');
-        if (harness) harness.parentNode.insertBefore(timeEl, harness.nextSibling);
-      }
-    },
-    dayCellContent: function(arg) {
-      return arg.date.getDate();
-    },
-    height: 'auto',
-    fixedWeekCount: false,
-    dayCellClassNames: function(arg) {
-      const day = arg.date.getDay();
-      if (day === 6) return ['fc-day-sat'];
-      if (day === 0) return ['fc-day-sun'];
-      return [];
-    },
+  const root = document.getElementById('mcal');
+  const WEEK = ['日','月','火','水','木','金','土'];
+  const pad = n => String(n).padStart(2, '0');
+  const now = new Date();
+  const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  const thisMonth = today.slice(0, 7);
+  const typeOf = c => /online/.test(c) ? 'online' : /private/.test(c) ? 'private' : 'group';
+
+  const byDate = {};
+  groupEvents.forEach(ev => {
+    const parts = ev.title.split(' ');
+    const time = parts.slice(1).join(' ');
+    const m = time.match(/(\d{1,2}):(\d{2})/);
+    const full = (time.match(/ご予約済み|満席/) || [''])[0];
+    (byDate[ev.date] = byDate[ev.date] || []).push({
+      name: parts[0], time: time.replace(full, '').trim(), full: full, place: ev.place || '', special: ev.special || '', info: ev.info || '',
+      type: typeOf(ev.className || ''), sort: m ? m[1] * 60 + +m[2] : 9999
+    });
   });
-  calendar.render();
+  Object.values(byDate).forEach(list => list.sort((a, b) => a.sort - b.sort));
+  const lastMonth = Object.keys(byDate).map(d => d.slice(0, 7)).concat(thisMonth).sort().pop();
+
+  let y = now.getFullYear(), mo = now.getMonth();
+
+  function render() {
+    const ym = y + '-' + pad(mo + 1);
+    const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
+    const count = new Date(y, mo + 1, 0).getDate();
+    const color = w => w === 6 ? ' mcal-sat' : w === 0 ? ' mcal-sun' : '';
+    let grid = [1,2,3,4,5,6,0].map(w => '<div class="mcal-w' + color(w) + '">' + WEEK[w] + '</div>').join('') + '<div></div>'.repeat(lead);
+    let list = '', had = false;
+
+    for (let d = 1; d <= count; d++) {
+      const key = ym + '-' + pad(d), evs = byDate[key] || [], w = new Date(y, mo, d).getDay();
+      const past = key < today, open = evs.length && !past;
+      had = had || evs.length > 0;
+      const types = [...new Set(evs.map(e => e.type))];
+      const inner = '<span class="mcal-n">' + d + '</span>' + (key === today ? '<span class="mcal-today">今日</span>' : '');
+      const cls = 'mcal-d' + color(w) + (past ? ' is-past' : '') + types.map(t => ' has-' + t).join('');
+      grid += open
+        ? '<button type="button" class="' + cls + '" data-d="' + key + '" aria-label="' + (mo + 1) + '月' + d + '日の予定を見る">' + inner + '</button>'
+        : '<div class="' + cls + '">' + inner + '</div>';
+      if (open) {
+        list += '<div class="mcal-day" id="mcal-' + key + '"><div class="mcal-date' + color(w) + '"><b>' + d + '</b><small>（' + WEEK[w] + '）</small></div><div class="mcal-items">' +
+          evs.map(e => '<div class="mcal-ev t-' + e.type + (e.full ? ' is-full' : '') + '">' + (e.special ? '<em>' + e.special + '</em>' : '') + '<div>' + e.name + '</div><strong>' + e.time + '</strong>' +
+            (e.place ? '<span>' + e.place + '</span>' : '') + (e.info ? '<span class="mcal-info">' + e.info + '</span>' : '') + (e.full ? '<span class="mcal-full">' + e.full + '</span>' : '') + '</div>').join('') + '</div></div>';
+      }
+    }
+    if (!list) list = '<p class="mcal-empty">' + (had ? '今月の<wbr>レッスンは<wbr>終了しました' : '日程は<wbr>決まり次第<wbr>お知らせします') + '</p>';
+
+    root.innerHTML =
+      '<div class="mcal-left"><div class="mcal-head"><button type="button" class="mcal-nav" data-go="-1" aria-label="前の月"' + (ym <= thisMonth ? ' disabled' : '') + '>‹</button>' +
+      '<div class="mcal-title" aria-live="polite">' + y + '年' + (mo + 1) + '月</div>' +
+      '<button type="button" class="mcal-nav" data-go="1" aria-label="次の月"' + (ym >= lastMonth ? ' disabled' : '') + '>›</button></div>' +
+      '<div class="mcal-grid">' + grid + '</div>' +
+      '<div class="mcal-key"><span class="t-group"><i></i>グループ</span><span class="t-online"><i></i>オンライン</span><span class="t-both"><i></i>両方ある日</span></div>' +
+      '<div class="pnote">' + document.getElementById('private-note').innerHTML + '</div></div><div class="mcal-right">' + list + '</div>';
+  }
+
+  root.addEventListener('click', function(e) {
+    const go = e.target.closest('[data-go]'), day = e.target.closest('[data-d]');
+    if (go) {
+      const next = new Date(y, mo + +go.dataset.go, 1);
+      y = next.getFullYear(); mo = next.getMonth();
+      render();
+    } else if (day) {
+      root.querySelectorAll('.is-on').forEach(el => el.classList.remove('is-on'));
+      const row = document.getElementById('mcal-' + day.dataset.d);
+      day.classList.add('is-on'); row.classList.add('is-on');
+      row.scrollIntoView({ block: 'start' });
+    }
+  });
+  render();
 });
 </script>
 </body>

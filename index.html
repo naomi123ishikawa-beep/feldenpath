@@ -303,20 +303,18 @@
   .mcal-d { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; height: 52px; padding: 3px 0 0; border: 0; background: none; font: inherit; font-size: 1.05rem; line-height: 32px; letter-spacing: 0; color: #66736a; }
   button.mcal-d { font-weight: 500; color: var(--text-main); cursor: pointer; }
   .mcal-n { display: block; flex: none; width: 34px; max-width: 100%; height: 34px; border-radius: 50%; box-sizing: border-box; line-height: 34px; }
-  /* グループ＝緑／オンライン＝オレンジ／両方＝斜めに半分ずつ */
-  .has-group .mcal-n { background: #2f6b3a; color: #fff; }
-  .has-online .mcal-n { background: #cc7a42; color: #fff; }
-  .has-group.has-online .mcal-n { background: linear-gradient(135deg, #2f6b3a 50%, #cc7a42 50.5%); }
+  /* 昼クラス＝オレンジ／夜クラス＝紫／オンライン＝緑／2つある日は斜めに半分ずつ */
+  .has-day .mcal-n { background: #c96f30; color: #fff; }  .has-night .mcal-n { background: #5f3d91; color: #fff; }
+  .has-online .mcal-n { background: #3f8a4b; color: #fff; }
+  .has-day.has-online .mcal-n { background: linear-gradient(135deg, #c96f30 50%, #3f8a4b 50.5%); }  .has-day.has-night .mcal-n { background: linear-gradient(135deg, #c96f30 50%, #5f3d91 50.5%); }  .has-night.has-online .mcal-n { background: linear-gradient(135deg, #5f3d91 50%, #3f8a4b 50.5%); }
   .mcal-d.is-on .mcal-n { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #66736a; }
   .mcal-today { display: block; font-size: 0.68rem; line-height: 1.3; color: var(--text-main); }
   .mcal-d.is-past { opacity: 0.5; }
   .mcal-sat { color: #4a6c8e; } .mcal-sun { color: #b03030; }
-  .t-group { --c: #2f6b3a; } .t-online { --c: #cc7a42; } .t-private { --c: #8a6d1f; }
-  .mcal-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin: 8px 0 18px; font-size: 0.78rem; color: var(--text-sub); letter-spacing: 0; }
-  .mcal-key span { display: flex; align-items: center; gap: 5px; }
-  .mcal-key i { width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2f6b3a; }
-  .mcal-key .t-online i { background: #cc7a42; }
-  .mcal-key .t-both i { background: linear-gradient(135deg, #2f6b3a 50%, #cc7a42 50.5%); }
+  .t-day { --c: #c96f30; } .t-night { --c: #5f3d91; } .t-online { --c: #3f8a4b; } .t-private { --c: #8a6d1f; }
+  .mcal-key { display: grid; justify-content: center; gap: 6px; margin: 12px 0 20px; font-size: 0.95rem; color: var(--text-main); letter-spacing: 0; }
+  .mcal-key span { display: flex; align-items: center; gap: 8px; }  .mcal-key b { min-width: 5.4em; font-weight: 500; }  .mcal-key small { font-size: 0.82rem; color: var(--text-sub); }
+  .mcal-key i { width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: var(--c); }
   .mcal-day { display: flex; gap: 12px; padding: 16px 6px; border-top: 1px solid #d8e4d8; scroll-margin-top: 150px; transition: background 0.4s; }
   .mcal-day.is-on { background: #f3f1ea; }
   .mcal-date { flex: 0 0 48px; text-align: center; color: var(--green-deep); line-height: 1.3; letter-spacing: 0; }
@@ -326,7 +324,6 @@
   .mcal-items { flex: 1; min-width: 0; display: grid; gap: 14px; }
   .mcal-ev { border-left: 4px solid var(--c); padding-left: 12px; line-height: 1.6; letter-spacing: 0.02em; }
   .mcal-ev div { display: inline-block; padding: 1px 10px; border-radius: 3px; font-size: 0.9rem; font-weight: 500; color: #fff; background: var(--c); }
-  .mcal-ev.t-online div { background: #f3d3b8; color: #6b3a1a; }
   .mcal-ev strong { display: block; font-size: 1.15rem; font-weight: 500; color: var(--text-main); }
   .mcal-ev span { display: block; font-size: 0.85rem; color: var(--text-sub); }
   .mcal-ev em { display: block; margin-bottom: 4px; font-family: 'Noto Serif JP', serif; font-style: normal; font-weight: 500; font-size: 1.1rem; color: #9a5526; letter-spacing: 0.06em; }
@@ -987,7 +984,9 @@ document.addEventListener('DOMContentLoaded', function() {
   const now = new Date();
   const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
   const thisMonth = today.slice(0, 7);
-  const typeOf = c => /online/.test(c) ? 'online' : /private/.test(c) ? 'private' : 'group';
+  /* グループレッスンは、17時より前に始まる回を昼クラス、あとの回を夜クラスとして色分けします */
+  const typeOf = (c, hour) => /online/.test(c) ? 'online' : /private/.test(c) ? 'private' : hour >= 17 ? 'night' : 'day';
+  const NAMES = { day: '昼クラス', night: '夜クラス', online: 'オンライン' };
 
   const byDate = {};
   groupEvents.forEach(ev => {
@@ -997,7 +996,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const full = (time.match(/ご予約済み|満席/) || [''])[0];
     (byDate[ev.date] = byDate[ev.date] || []).push({
       name: parts[0], time: time.replace(full, '').trim(), full: full, place: ev.place || '', special: ev.special || '', info: ev.info || '',
-      type: typeOf(ev.className || ''), sort: m ? m[1] * 60 + +m[2] : 9999
+      type: typeOf(ev.className || '', m ? +m[1] : 0), sort: m ? m[1] * 60 + +m[2] : 9999
     });
   });
   Object.values(byDate).forEach(list => list.sort((a, b) => a.sort - b.sort));
@@ -1025,7 +1024,7 @@ document.addEventListener('DOMContentLoaded', function() {
         : '<div class="' + cls + '">' + inner + '</div>';
       if (open) {
         list += '<div class="mcal-day" id="mcal-' + key + '"><div class="mcal-date' + color(w) + '"><b>' + d + '</b><small>（' + WEEK[w] + '）</small></div><div class="mcal-items">' +
-          evs.map(e => '<div class="mcal-ev t-' + e.type + (e.full ? ' is-full' : '') + '">' + (e.special ? '<em>' + e.special + '</em>' : '') + '<div>' + e.name + '</div><strong>' + e.time + '</strong>' +
+          evs.map(e => '<div class="mcal-ev t-' + e.type + (e.full ? ' is-full' : '') + '">' + (e.special ? '<em>' + e.special + '</em>' : '') + '<div>' + (NAMES[e.type] || e.name) + '</div><strong>' + e.time + '</strong>' +
             (e.place ? '<span>' + e.place + '</span>' : '') + (e.info ? '<span class="mcal-info">' + e.info + '</span>' : '') + (e.full ? '<span class="mcal-full">' + e.full + '</span>' : '') + '</div>').join('') + '</div></div>';
       }
     }
@@ -1036,7 +1035,9 @@ document.addEventListener('DOMContentLoaded', function() {
       '<div class="mcal-title" aria-live="polite">' + y + '年' + (mo + 1) + '月</div>' +
       '<button type="button" class="mcal-nav" data-go="1" aria-label="次の月"' + (ym >= lastMonth ? ' disabled' : '') + '>›</button></div>' +
       '<div class="mcal-grid">' + grid + '</div>' +
-      '<div class="mcal-key"><span class="t-group"><i></i>グループ</span><span class="t-online"><i></i>オンライン</span><span class="t-both"><i></i>両方ある日</span></div>' +
+      '<div class="mcal-key">' + [['day', '13:00〜14:30'], ['night', '19:30〜21:00'], ['online', '20:00〜21:00']].map(k =>
+        '<span class="t-' + k[0] + '"><i></i><b>' + NAMES[k[0]] + '</b>' + (ym >= '2027-01' ? k[1] : '') + '</span>').join('') +
+        (ym >= '2027-01' && Object.keys(byDate).some(d => d.startsWith(ym) && byDate[d].some(e => e.place === '大通駅近く')) ? '<small>※ 大通駅近くの昼クラスは 14:30〜16:00</small>' : '') + '</div>' +
       '<div class="pnote">' + document.getElementById('private-note').innerHTML + '</div></div><div class="mcal-right">' + list + '</div>';
   }
 

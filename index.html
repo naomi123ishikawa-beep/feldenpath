@@ -1026,7 +1026,7 @@ document.addEventListener('DOMContentLoaded', function() {
             (e.place ? '<span>' + e.place + '</span>' : '') + (e.info ? '<span class="mcal-info">' + e.info + '</span>' : '') + (e.full ? '<span class="mcal-full">' + e.full + '</span>' : '') + '</div>').join('') + '</div></div>';
       }
     }
-    if (!list) list = '<p class="mcal-empty">' + (had ? '今月の<wbr>レッスンは<wbr>終了しました' : '日程は<wbr>決まり次第<wbr>お知らせします') + '</p>';
+    if (!list && !had) list = '<p class="mcal-empty">日程は<wbr>決まり次第<wbr>お知らせします</p>';
 
     root.innerHTML =
       '<div class="mcal-left"><div class="mcal-head"><button type="button" class="mcal-nav" data-go="-1" aria-label="前の月"' + (ym <= thisMonth ? ' disabled' : '') + '>‹</button>' +
